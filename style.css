@@ -1,0 +1,59 @@
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#fff8f0;--card:#fff;--ink:#2b1a18;--mut:#7d6660;--line:#f0dfcf;--or:#e8801f;--mar:#5e1f23;--orink:#fff;--wa:#128c4a;--waink:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1a1210;--card:#261b18;--ink:#f6ebe2;--mut:#b9a399;--line:#3c2b25;--or:#f09a45;--mar:#e9a7ab;--orink:#2a1405;--wa:#35c878;--waink:#04210f}}
+:root[data-theme="dark"]{--bg:#1a1210;--card:#261b18;--ink:#f6ebe2;--mut:#b9a399;--line:#3c2b25;--or:#f09a45;--mar:#e9a7ab;--orink:#2a1405;--wa:#35c878;--waink:#04210f}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 56px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--or);z-index:10}
+header{background:var(--or);color:var(--orink);padding:26px 18px 30px;text-align:center;border-radius:0 0 28px 28px}
+.logo{font-family:Georgia,"Times New Roman",serif;font-size:34px;margin:0;font-style:italic}
+.tag{margin:6px 0 0;font-weight:700;font-size:14px;letter-spacing:.3px}
+.pill{display:inline-block;margin-top:12px;background:var(--mar);color:#fff;border-radius:20px;padding:5px 14px;font-size:12px}
+:root[data-theme="dark"] .pill{color:#1a1210}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pill{color:#1a1210}}
+.svc{max-width:640px;margin:-14px auto 0;padding:0 14px}
+.svc div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:13px;color:var(--mut);text-align:center}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);display:flex;gap:8px;overflow-x:auto;padding:12px 14px;margin-top:6px}
+nav button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:7px 14px;font:inherit;font-size:13px;cursor:pointer}
+nav button.on{background:var(--or);color:var(--orink);border-color:var(--or)}
+main{max-width:640px;margin:0 auto;padding:0 14px 150px}
+h2{font-size:17px;color:var(--mar);margin:18px 0 8px}
+h2 small{font-weight:400;color:var(--mut);font-size:12px}
+.row{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.em{flex:none;width:46px;height:46px;border-radius:50%;background:var(--line);display:grid;place-items:center;font-size:24px}
+.tx{flex:1;min-width:0}.nm{font-weight:600}.pr{color:var(--or);font-weight:700;font-size:14px}
+.ctl{flex:none;display:flex;align-items:center;gap:8px}
+.ctl button{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--or);background:none;color:var(--or);font-size:19px;line-height:1;cursor:pointer}
+.ctl button.plus{background:var(--or);color:var(--orink)}
+.ctl span{min-width:16px;text-align:center;font-weight:700}
+.ctl .m,.ctl span{display:none}.row.in .m,.row.in span{display:inline-block}
+.info{background:var(--card);border:1px dashed var(--or);border-radius:12px;padding:12px 14px;margin:18px 0 8px;font-size:13px}
+.info a{color:var(--wa);font-weight:700}
+.bar{position:fixed;left:0;right:0;bottom:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:1px solid var(--line);display:none;z-index:6}
+.bar.show{display:block}
+.send{display:flex;justify-content:space-between;max-width:640px;margin:0 auto;background:var(--wa);color:var(--waink);text-decoration:none;border-radius:12px;padding:13px 16px;font-weight:700}
+footer{text-align:center;color:var(--mut);font-size:12px;padding:0 16px 24px}
+:root{--logo:url(images/logo.png)}
+.wm{position:fixed;inset:0;z-index:0;pointer-events:none;background:var(--logo) center 58%/min(78vw,400px) no-repeat;opacity:.08}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .wm{opacity:.05}}
+:root[data-theme="dark"] .wm{opacity:.05}
+header,.svc,nav,main,footer{position:relative;z-index:1}
+nav{position:sticky}
+.lg{width:92px;height:92px;border-radius:50%;margin:0 auto 10px;background:var(--logo) center/cover;border:3px solid #fff;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+:root{--p0:url(images/noodles-and-egg.jpg);--p1:url(images/spaghetti-and-chicken.jpg);--p2:url(images/peppered-chicken.jpg);}
+.em.ph{width:62px;height:62px;border-radius:12px;background-size:cover;background-position:center;border:0;padding:0;cursor:zoom-in}
+.lb{display:none;position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.92);cursor:zoom-out}
+.lb.show{display:block}
+.lb i{position:absolute;top:calc(env(safe-area-inset-top,0px) + 16px);left:12px;right:12px;bottom:70px;background-size:contain;background-repeat:no-repeat;background-position:center}
+.lb p{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 22px);margin:0;text-align:center;color:#fff;font-weight:600}
+:root{--p3:url(images/jollof-rice-and-chicken.jpg);--p4:url(images/small-chops.jpg);}
+:root{--p5:url(images/noodles-and-chicken.jpg);--p6:url(images/fried-rice-and-chicken.jpg);--p7:url(images/jollof-rice-and-turkey.jpg);}
+:root{--p8:url(images/beef.jpg);--p9:url(images/plantain.jpg);--p10:url(images/egg.jpg);}
+:root{--p11:url(images/spaghetti-and-turkey.jpg);--p12:url(images/fried-rice-and-turkey.jpg);--p13:url(images/noodles-and-turkey.jpg);}
+:root{--p14:url(images/egusi.jpg);--p15:url(images/efo-riro.jpg);--p16:url(images/ogbono.jpg);}
+:root{--p17:url(images/okra.jpg)}
+.sec{position:relative;margin:24px 0 10px;border-radius:16px;overflow:hidden;min-height:108px;display:flex;flex-direction:column;justify-content:flex-end;padding:14px 16px;color:#fff;background:linear-gradient(100deg,rgba(94,31,35,.93) 0%,rgba(94,31,35,.6) 55%,rgba(0,0,0,.12) 100%),var(--bi) center/cover;border-bottom:4px solid var(--or);box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.sec h2{margin:0;color:#fff;font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:27px;line-height:1.1;text-shadow:0 2px 6px rgba(0,0,0,.4)}
+.sec p{margin:4px 0 0;font-size:12px;opacity:.95}
+.sec .ct{position:absolute;top:10px;right:12px;background:var(--or);color:var(--orink);font-size:11px;font-weight:700;border-radius:12px;padding:3px 10px}

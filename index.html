@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Eats By Ann: Menu &amp; Orders</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wm" aria-hidden="true"></div>
+<header>
+<div class="lg" role="img" aria-label="Eats By Ann logo"></div>
+<h1 class="logo">Eats By Ann</h1>
+<p class="tag">More than taste, it’s a feeling</p>
+<span class="pill">Made with love</span>
+</header>
+<div class="svc"><div>Homemade meals · Jollof rice · Stir-fry pasta and spaghetti · Noodles · Small chops and more</div></div>
+<nav id="nav"></nav>
+<main>
+<div id="list"></div>
+<div class="info"><b>Delivery is by pre-order only.</b> We also take orders for all occasions. <a id="ev" href="#" target="_blank" rel="noopener">Ask about an event order</a></div>
+</main>
+<div class="bar" id="bar"><a class="send" id="send" href="#" target="_blank" rel="noopener"><span id="cnt"></span><span>Send order on WhatsApp</span></a></div>
+<div class="lb" id="lb"><i id="lbi"></i><p id="lbn"></p></div>
+<footer>Menu page by JUSTIN Digital &amp; Engineering Solutions</footer>
+<script>
+var PHONE="2348114748793";
+var SEC={"Rice and Pasta":{i:3,t:"Jollof, fried rice and spaghetti"},"Noodles":{i:0,t:"Hot, spicy and satisfying"},"Specials":{i:2,t:"Small chops and peppered chicken"},"Sides":{i:8,t:"The perfect extras"},"Soups":{i:14,t:"Rich, homemade soups"}};
+var PI={"Noodles and Egg":0,"Spaghetti and Chicken":1,"Small Chops and Peppered Chicken":4,"Jollof Rice and Chicken":3,"Noodles and Chicken":5,"Fried Rice and Chicken":6,"Jollof Rice and Turkey":7,"Beef":8,"Plantain":9,"Egg":10,"Spaghetti and Turkey":11,"Fried Rice and Turkey":12,"Noodles and Turkey":13,"Egusi":14,"Efo Riro":15,"Ogbono":16,"Okra":17,"Fries and Peppered Chicken":2};
+function th(x){var k=PI[x.n];return k===undefined?'<div class="em">'+x.e+'</div>':'<button class="em ph" data-z="'+k+'" data-n="'+x.n+'" style="background-image:var(--p'+k+')" aria-label="View photo of '+x.n+'"></button>'}
+var M=[
+{c:"Rice and Pasta",e:"🍝",i:[["Spaghetti and Chicken",4500],["Spaghetti and Turkey",6000],["Jollof Rice and Chicken",5000,"🍛"],["Jollof Rice and Turkey",6000,"🍛"],["Fried Rice and Chicken",5000,"🍚"],["Fried Rice and Turkey",6000,"🍚"]]},
+{c:"Noodles",e:"🍜",i:[["Noodles and Egg",2000],["Noodles and Chicken",3500],["Noodles and Turkey",5000]]},
+{c:"Specials",e:"🍗",i:[["Small Chops and Peppered Chicken",5000,"🥟"],["Fries and Peppered Chicken",5000,"🍟"]]},
+{c:"Sides",e:"🍌",i:[["Egg",300,"🥚"],["Plantain",500],["Beef",500,"🥩"]]},
+{c:"Soups",n:"1 litre each",e:"🍲",i:[["Egusi",10000],["Efo Riro",10000],["Ogbono",10000],["Okra",10000]]}
+];
+var flat=[],cart={},cur="All";
+M.forEach(function(g,gi){g.i.forEach(function(x){flat.push({n:x[0],p:x[1],e:x[2]||g.e,g:gi,c:g.c,u:g.n})})});
+function money(v){return "\u20a6"+v.toLocaleString("en-NG")}
+function nav(){var h='<button data-c="All" class="'+(cur==="All"?"on":"")+'">All</button>';M.forEach(function(g){h+='<button data-c="'+g.c+'" class="'+(cur===g.c?"on":"")+'">'+g.c+'</button>'});document.getElementById("nav").innerHTML=h}
+function list(){var h="";M.forEach(function(g,gi){if(cur!=="All"&&cur!==g.c)return;
+var B=SEC[g.c]||{};h+='<div class="sec" style="--bi:var(--p'+B.i+')"><span class="ct">'+g.i.length+' items</span><h2>'+g.c+'</h2><p>'+B.t+(g.n?' \u00b7 '+g.n:'')+'</p></div>';
+flat.forEach(function(x,i){if(x.g!==gi)return;var q=cart[i]||0;
+h+='<div class="row'+(q?" in":"")+'">'+th(x)+'<div class="tx"><div class="nm">'+x.n+'</div><div class="pr">'+money(x.p)+'</div></div><div class="ctl"><button class="m" data-m="'+i+'" aria-label="Remove one">\u2212</button><span>'+q+'</span><button class="plus" data-a="'+i+'" aria-label="Add one">+</button></div></div>'})});
+document.getElementById("list").innerHTML=h}
+function bar(){var n=0,t=0,L=[];Object.keys(cart).forEach(function(k){var q=cart[k];if(q>0){var x=flat[k];n+=q;t+=q*x.p;L.push(q+" x "+x.n+" ("+money(x.p*q)+")")}});
+document.getElementById("bar").className="bar"+(n?" show":"");
+document.getElementById("cnt").textContent=n+" item"+(n>1?"s":"")+" \u00b7 "+money(t);
+var msg="Hello Eats By Ann, I would like to place an order:\n"+L.join("\n")+"\nTotal: "+money(t)+"\nPlease confirm availability and delivery.";
+document.getElementById("send").href="https://wa.me/"+PHONE+"?text="+encodeURIComponent(msg)}
+document.getElementById("ev").href="https://wa.me/"+PHONE+"?text="+encodeURIComponent("Hello Eats By Ann, I would like to ask about an order for an occasion.");
+function all(){nav();list();bar()}
+document.getElementById("nav").addEventListener("click",function(e){var c=e.target.getAttribute("data-c");if(c){cur=c;all()}});
+document.getElementById("list").addEventListener("click",function(e){var t=e.target.closest("button");if(!t)return;
+var z=t.getAttribute("data-z");if(z!==null){document.getElementById("lbi").style.backgroundImage="var(--p"+z+")";document.getElementById("lbn").textContent=t.getAttribute("data-n")+(z>=5?" (sample photo)":"");document.getElementById("lb").className="lb show";return}
+var a=t.getAttribute("data-a"),m=t.getAttribute("data-m");
+if(a!==null)cart[a]=(cart[a]||0)+1;if(m!==null)cart[m]=Math.max(0,(cart[m]||0)-1);list();bar()});
+document.getElementById("lb").addEventListener("click",function(){this.className="lb"});
+all();
+</script>
+</body>
+</html>
